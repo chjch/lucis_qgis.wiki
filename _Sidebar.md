@@ -1,14 +1,9 @@
 # Table of Contents
 
-## [Home](https://github.com/chjch/lucis_qgis/wiki)
-
-## [Installation](https://github.com/chjch/lucis_qgis/wiki/Installation)
-
-## [Processing Algorithms](https://github.com/chjch/lucis_qgis/wiki/Tools)
-
-## [Land Use Modeling](https://github.com/chjch/lucis_qgis/wiki/Modeling)
-
-- [Agriculture](https://github.com/chjch/lucis_qgis/wiki/https://github.com/chjch/lucis_qgis/wiki/models_ag)
+- [Home](https://github.com/chjch/lucis_qgis/wiki)
+- [Installation](https://github.com/chjch/lucis_qgis/wiki/Installation)
+- [Processing Algorithms](https://github.com/chjch/lucis_qgis/wiki/Tools)
+- [Modeling Agriculture](https://github.com/chjch/lucis_qgis/wiki/https://github.com/chjch/lucis_qgis/wiki/models_ag)
   - [Row Crops](https://github.com/chjch/lucis_qgis/wiki/models_ag#1-row-crops)
     - Physical
       - Land Condition
