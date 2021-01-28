@@ -1,0 +1,1 @@
+<img vspace="5px" src="images/QGIS_tools.png">
