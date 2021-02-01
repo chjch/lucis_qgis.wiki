@@ -16,9 +16,13 @@ The assessment of land condition includes the evaluation of slope percent and la
 5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. According to Scopesi et al (2019, pp.359), Slope percent could be attributed into 5 classes in following range:
 
 Class 1: 0-2
+
 Class 2: 2-8
+
 Class 3: 8-15
+
 Class 4: 15-25
+
 Class 5: 25-45
 
 6. LCC Classes: Defined Classes respond to the range of Slope percent.
