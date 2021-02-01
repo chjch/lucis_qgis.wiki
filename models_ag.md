@@ -14,7 +14,7 @@ The assessment of land condition includes the evaluation of slope percent and la
   2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
   3. Add value for land cover: Add new value for different land cover types in table.Table is fixed as 3 row table. Row 1 represents the number of land cover types. Row 2 is the number of land cover types plus 1. Row 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
   4. Slope: Input slope raster data.
-  5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="ref1"><sup>[1]</sup></a>:
+  5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
         | Slope (percent rise) | Suitability |
         |----------------------|-------------|
         | 0-2                  | 9           |
