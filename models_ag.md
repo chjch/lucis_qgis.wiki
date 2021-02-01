@@ -44,7 +44,7 @@ The weights assigned to different parameters are according to official documents
 
 Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names (e.g., Res_D_BC;Res_D_MC;Res_D_SC).
 
-#### Input parameters
+#### Input Parameters
 
 1. InputPolygon: The research area polygon.
 2. Root Zone Depth: The available root zone depth (cm) for crops.
@@ -73,6 +73,26 @@ Note: when enter multiple field names in the "field", please separate multiple f
 
 ### 1.2.1 Market
 
+This model will firstly calculate the distance between the potential locations for marketplace (InputPolygon) and the target cities (Large city, Medium city, Small city), then rescale those distance values and set appropriate weights for different cities' sizes. 
+
+Finally, the model will generates the "Market_Weighted" value for rating each potential marketplaces (InputPolygon) by using the weighted sum algorithm （Note: when enter multiple field names in the "field", please seperate multiple field names by  semicolon, and no space needed between different field names. e.g., Res_D_BC;Res_D_MC;Res_D_SC). The higher the value, the more suitable for the location to be the marketplace.
+
+#### Input Parameters
+
+1. InputPolygon: This is the polygon where the potential marketplaces might be located.
+
+2. LargeCity: The point data that symbolizes the large cities.
+
+3. MediumCity: The point data that symbolizes the medium cities.
+
+4. SmallCity: The point data that symbolizes the small cities.
+
+5. Weights by City Level: This is a weight setting for different size of cities. 
+
+#### Outputs
+
+1. rcrp_Market: The output shapefile for the market.
+
 ### 1.2.2 Transport Accessibility
 
 Transport Accessibility model are used to evaluate automobile accessibility in each parcel. The tool is able to calculate the distance to two types of roads and then weight the rescaled distances.
@@ -85,7 +105,7 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 5. rcrp_TransportAccessibility: Output vector layer
 
 #### Outputs
-6. rcrp_TransportAccessibility: Output vector layer for Transport Accessibility
+1. rcrp_TransportAccessibility: Output vector layer for Transport Accessibility
 
 
 ## 1. Software and Tools
