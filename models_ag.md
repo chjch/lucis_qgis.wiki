@@ -1,40 +1,30 @@
 # 1. Row Crops
 
-## 1.1 Physical
+## Land Condition (Physical)
 
-### 1.1.1 Land Condition
-
-The tool aims to evaluate the capacity of land to respond to rain and produce useful pasture. 
-
+The tool aims to evaluate the capacity of land to respond to rain and produce useful pasture.
 The assessment of land condition includes the evaluation of slope percent and land cover condition.Weight should be separated by comma.
 
-#### Input parameters
-1. Input layer: Input vector layer
-2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland condtions and built up area.
-3. Add value for land cover: Add new value for different land cover types in table.Table is fixed as 3 row table. Row 1 represents the number of land cover types. Row 2 is the number of land cover types plus 1. Row 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
-4. Slope: Input slope raster data.
-5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. According to Scopesi et al (2019, pp.359), Slope percent could be attributed into 5 classes in following range:
-
-    Class 1: 0-2
-
-    Class 2: 2-8
-
-    Class 3: 8-15
-
-    Class 4: 15-25
-
-    Class 5: 25-45
-
-6. LCC Classes: Defined Classes respond to the range of Slope percent.
-7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
-8. Land_Conditon_Score: Output vector layer
-
-#### Reference:
-
-Scopesi, C., Olivari, S., Firpo, M., Scarpellini, P., Pini, S., & Rellini, I. (2020). Land capability classification of Vernazza catchment, Cinque Terre National Park, Italy. Journal of Maps, 16(2), 357-362.
-
-#### Outputs
-1. Land_Conditon_Score: Output vector layer for land condition.
+- **Name**: `rcrp_Physical_LandCondition.model3`
+- **Tools**:
+  - [Distance to Raster Cell](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-raster-cell)
+  - [Density of Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-point-features)
+- **_Input parameters_**
+  1. Input layer: Input vector layer
+  2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
+  3. Add value for land cover: Add new value for different land cover types in table.Table is fixed as 3 row table. Row 1 represents the number of land cover types. Row 2 is the number of land cover types plus 1. Row 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
+  4. Slope: Input slope raster data.
+  5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. According to Scopesi et al (2019, pp.359), Slope percent could be attributed into 5 classes in following range:
+        | Slope (percent rise) | Suitability |
+        |----------------------|-------------|
+        | 0-2                  | 9           |
+        | 2-8                  | 7           |
+        | 8-15                 | 5           |
+        | 15-25                | 3           |
+        | 25-45                | 1           |
+  6. LCC Classes: Defined Classes respond to the range of Slope percent.
+  7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
+- **Output**: `rcrp_LandCondition` (output vector layer for land condition).
 
 ### 1.1.2 Soil Condition
 
@@ -107,21 +97,13 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 #### Outputs
 1. rcrp_TransportAccessibility: Output vector layer for Transport Accessibility
 
+# 2. Timber Production
 
-## 1. Software and Tools
+# Reference
 
-### 1.1 QGIS 3.10.8
-
-### 1.2 QGIS Processing Algorithms
-
-- tools
-- 
-
-## 2. Modeling Framework
-
-- Suitability modeling for row crops
-<br> <img vspace="5px" src="./images/rcrp_model_structure.png">
-
-### 2.1 Integrated Decision Units (IDUs)
-
-## 3. Demo
+1. Scopesi, C., Olivari, S., Firpo, M., Scarpellini, P., Pini, S., & Rellini, I. (2020). Land capability classification of Vernazza catchment, Cinque Terre National Park, Italy. Journal of Maps, 16(2), 357-362.
+2. Albert, S. (2017, July 27). Plantain Organic Weed Control. Retrieved January 27, 2021, from https://harvesttotable.com/plantain-organic-weed-control/#:~:text=Root%20System%3A%20Plantain%20has%20a,depth%20of%20about%2018%20inches.
+3. Grace, M. R. (1977). Cassava Processing. Rome: FAO.
+4. O'SULLIVAN, J. N. (2008). Root distribution of yam (Dioscorea alata) determined by strontium tracer. Experimental Agriculture, 44(2), 223.
+5. Scaling Soil Nutrient Balances: Enabling Mesolevel Applications for African Realities. (2004). Italy: Food and Agriculture Organization of the United Nations.
+6. DISTRICT MEDIUM TERM DEVELOPMENT PLAN (2018-2021) “An Agenda for Jobs : Creating Prosperity And Equal Opportunity for All”. District Planning Coordinating Unit (DPCU), April. 2017.
