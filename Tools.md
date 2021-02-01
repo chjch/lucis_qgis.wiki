@@ -42,3 +42,283 @@ Name of the column storing distances in the output layer.
 ### Output
 
 Output vector layer
+
+
+## Reclassify
+
+Reclassify a field in the input table based on predefined rules 
+and store the translated values in a new field.
+
+### Input layer
+
+Input vector layer
+
+### Field to reclassify
+
+Transform specific values or ranges of values in a field to 
+specified classes, i.e. reclassifying values 5 as 100 or 
+values 1 to 5 as 100.
+
+### Old values
+
+Old values could be specific values or ranges of values. 
+Specific values or ranges of values should be separated by comma, 
+i.e., for specific values: 1, 2, for ranges of values: 1-5, 5-10. 
+If two ranges are specified, such as 1 to 5 equal to 100 and 5 to 10 
+equal to 200, the value 5 will usually be assigned to the value 100 
+and 5.01 will be assigned to 200 as output values. 
+
+### New values
+
+New values should correspond to Old specific values 
+or Old ranges of values
+
+### No data value
+
+If any value in fields cannot be covered by defined Old values, 
+those value will be given a new value. The default value is 1
+
+### Output column name
+
+Name of the column storing reclassified new values
+
+### Output layer
+
+Output vector layer
+
+## Select by Location
+
+Select part of the input Layer based on its spatial relationship 
+with the selecting layer.
+
+### Input layer
+
+The features that will be evaluated against the Selection 
+features parameter. The selection will be applied to these Input 
+features.
+
+### Selection layer
+
+The features in the Input layer will be selected based on their 
+relationship to the features from this layer.
+
+### Join option (geometric predicate)
+
+Defines the criteria used to match rows. The match options are:
+
+1. Intersect: The features in the Selection features will be 
+matched if they intersect a Input feature. This is the defau
+2. Contains: The features in the Selection features will be 
+matched if a Input feature contains them. For this option, the Input 
+features cannot be points, and the Input features can only be 
+polygons when the Selection features are also polygons.
+3. Within: The features in the Selection features will be 
+matched if a Input feature is within them. It is opposite to Contains.
+For this option, the Selection features can only be polygons when the 
+Input features are also polygons. Point can be a Selection feature 
+only if point a is Input feature.
+
+### Within a distance: 
+
+This operator creates buffers using the buffer distance around the source 
+features and returns all the features intersecting/containing/within the 
+buffer zones. For example, select cities within 100 meters of a river or 
+railroad.
+
+### Within a distance from selection features
+
+The distance used to search for input features around any 
+selection feature
+
+### Output layer
+
+Output vector layer
+
+
+## Spatial Join
+
+Join attributes from the join features to the target features based 
+on specified spatial relationship.
+
+### Target layer
+
+Attributes of the target features and the attributes from the 
+joined features are transferred to the output feature class. However, 
+a subset of attributes can be defined in the field map parameter.
+
+### Join layer
+
+The attributes from the join features are joined to the attributes 
+of the target features.
+
+### Join option
+
+Defines the criteria used to match rows. The match options are:
+
+Intersect—The features in the join features will be matched if they 
+intersect a target feature. This is the default. Specify a distance in 
+the Search Radius parameter.
+
+Contains—The features in the join features will be matched if a target 
+feature contains them. The target features must be polygons or 
+polylines. For this option, the target features cannot be points, and 
+the join features can only be polygons when the target features are 
+also polygons.
+
+Within—The features in the join features will be matched if a target 
+feature is within them. It is opposite to Contains. For this option, 
+the target features can only be polygons when the join features are 
+also polygons. Point can be join feature only if point is target.
+
+### Columns to join
+
+A new feature class containing the attributes of join features, i.e.
+,"<clm_name> <func>" e.g., "bldg_value sum". The types of function 
+defaults to ['first'], other valid functions are ['last', 'sum', 
+'mean', 'median', 'max', 'min','std', 'var', 'count', 'size'].
+
+First—Use the columns' first value.
+
+Last—Use the columns' last value..
+
+Sum—Calculate the total of the columns' values.
+
+Mean—Calculate the mean (average) of the columns' values.
+
+Median—Calculate the median (middle) of the columns' values.
+
+Min—Use the minimum value of all columns' values.
+
+Max—Use the maximum value of all columns' values.
+
+Std(Standard deviation)—Use the standard deviation classification method 
+on all columns' values.
+
+Count—Find the number of records included in the calculation.
+
+### Join type
+
+Determines how joins between the target features and join features 
+will be handled in the output feature class if multiple join features 
+are found that have the same spatial relationship with a single target 
+feature.
+
+Join one to one—If multiple join features are found that have the same 
+spatial relationship with a single target feature, the attributes from 
+the multiple join features will be aggregated. For example, if a point 
+target feature is found within two separate polygon join features, the 
+attributes from the two polygons will be aggregated before being 
+transferred to the output point feature class. If one polygon has an 
+attribute value of 3 and the other has a value of 7, and a Sum merge 
+rule is specified, the aggregated value in the output feature class 
+will be 10.
+
+Join one to many—If multiple join features are found that have the same 
+spatial relationship with a single target feature, the output feature 
+class will contain multiple copies (records) of the target feature. For 
+example, if a single point target feature is found within two separate 
+polygon join features, the output feature class will contain two copies 
+of the target feature: one record with the attributes of one polygon, 
+and another record with the attributes of the other polygon.
+
+### Output shapefile
+
+Output vector layer
+
+## Weighted Sum of Fields
+
+Calculate a weighted sum over a set of existing fields within the 
+input layer.
+
+### Input layer
+
+Vecter layer being weighted
+
+### Fields
+
+The field to use for weighting.
+
+The number of fields (second parameter) must equal to the number of weights 
+(third parameter).
+
+### Weights
+
+The weight value by which to multiply the fields. It can be any positive 
+or negative decimal value. Weights should be separated by comma.
+
+### Output field
+
+Output vector layer
+        '''
+
+
+## Zonal Statistics
+
+Calculate statistics on values of raster within the zones of 
+another dataset.
+
+### Input layer
+
+Dataset that defines the zones and sets boundaries according 
+to its geometries. The zones are only  defined by a vector layer.
+    
+
+### Raster layer
+
+Raster that contains the values on which to calculate a 
+statistic.
+
+### Types of statistics
+
+Statistic type to be calculate. 
+
+The types of statistics defaults to ['count', 'min', 'max', 
+'mean'].Other valid statistics are ['sum', 'std', 'median', 
+'majority','minority', 'unique', 'range'].
+
+Count—Count the number of cells have value, no data would not be 
+counted.
+
+Min(Minimum)—Determines the smallest value of all cells in the 
+value raster that belong to the same zone as the output cell.
+
+Max(Maximum)—Determines the largest value of all cells in the 
+value raster that belong to the same zone as the output cell.
+
+Mean—Calculates the average of all cells in the value raster that 
+belong to the same zone as the output cell.
+
+Sum—Calculates the total value of all cells in the value raster 
+that belong to the same zone as the output cell.
+
+Std(Standard deviation)—Calculates the standard deviation of all 
+cells in the value raster that belong to the same zone as the 
+output cell.
+
+Median—Determines the median value of all cells in the value 
+raster that belong to the same zone as the output cell.
+
+Majority—Determines the value that occurs most often of all 
+cells in the value raster that belong to the same zone as the 
+output cell.
+
+Minority—Determines the value that occurs least often of all 
+cells in the value raster that belong to the same zone as the 
+output cell.
+
+Unique—Count the number of unique value in cells.
+
+Range—Calculates the difference between the largest and smallest 
+value of all cells in the value raster that belong to the same 
+zone as the output cell.
+
+### No data value
+
+Value should be considered as "no data" in the raster layer.
+
+
+### Output layer
+
+Output vector layer
+
+
