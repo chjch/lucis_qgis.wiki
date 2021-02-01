@@ -8,7 +8,7 @@
   - [Row Crops](https://github.com/chjch/lucis_qgis/wiki/models_ag#1-row-crops)
     - Physical
       - Land Condition
-      - Soil Condition
+      - [Soil Condition](https://github.com/chjch/lucis_qgis/wiki/models_ag#112-soil-condition)
     - Economic
       - Market
       - Transport Accessibility
