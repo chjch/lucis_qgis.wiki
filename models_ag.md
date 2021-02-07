@@ -39,7 +39,7 @@ Note: when enter multiple field names in the "field", please separate multiple f
 - **Tools**:
   - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
   - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
 
 - **_Input Parameters_**
@@ -66,9 +66,9 @@ Finally, the model will generates the "Market_Weighted" value for rating each po
 - **Name**: `rcrp_Economic_Market.model3`
 
 - **Tools**:
-  - [Distance to Point Features]()
-  - [Rescale Field Linearly]()
-  - [Weight Sum of Fields]()
+  - [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
+  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
 
 - **_Input Parameters_**
   1. InputPolygon: This is the polygon where the potential marketplaces might be located.
