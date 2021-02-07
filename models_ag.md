@@ -67,7 +67,7 @@ Finally, the model will generates the "Market_Weighted" value for rating each po
 
 - **Tools**:
   - [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
-  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
   - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
 
 - **_Input Parameters_**
