@@ -6,9 +6,9 @@ The assessment of land condition includes the evaluation of slope percent and la
 
 - **Name**: `rcrp_Physical_LandCondition.model3`
 - **Tools**:
-  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-raster-cell)
-  - [Reclassify Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-point-features)
-  - [Weight Sum of Fields]()
+  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+  - [Reclassify Field]()
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   - [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
 
 - **_Input parameters_**
@@ -37,9 +37,10 @@ Note: when enter multiple field names in the "field", please separate multiple f
 - **Name**: `rcrp_Physical_SoilCondition.model3`
 
 - **Tools**:
-  - [Zonal Statistics]()
-  - [Reclassify Field Linearly]()
-  - [Weight Sum of Fields]()
+  - [Reclassify Field]()
+  - [Rescale Field Linearly]()
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
 
 - **_Input Parameters_**
 

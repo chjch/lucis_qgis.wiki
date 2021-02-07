@@ -130,6 +130,20 @@ or Old ranges of values.
 - **Output column name**: Name of the column storing reclassified new values
 - **Output layer**: Output vector layer
 
+
+## Rescale Field Linearly
+Rescale values in a field into a new bound.
+
+- **Input layer**: Input vector layer.
+
+- **Field to rescale**: Transform values in a field to a specified continuous 
+scale, i.e., on a 1 to 9 scale
+
+- **Start/End value for rescaling**: If Start is less than end, the rescaling is in the same direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to smaller (bigger) values in the output.If argument Start is greater than end, the rescaling is in the reverse direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to bigger (smaller) values in the output.
+- **New minimum/maximum**: Values beyond the specified bound will be assigned to Output minimum and Output maximum, depending on which side they are on, i.e., when start value is less than end, values smaller than start value will be recorded as Output minimum.
+- **Output field name**: Name the rescaled field in Input table.
+- **Output layer**: Output vector layer
+
 ## Select by Location
 
 Select part of the input Layer based on its spatial relationship 
