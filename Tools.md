@@ -130,7 +130,7 @@ Output vector layer
 
 
 
-## Reclassify
+## Reclassify Field
 
 Reclassify a field in the input table based on predefined rules 
 and store the translated values in a new field.
