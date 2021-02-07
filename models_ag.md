@@ -85,9 +85,10 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 
 - **Name**: `rcrp_Economic_TransportAccessibility.model3`
 - **Tools**:
-  - [Distance to Line Features]()
-  - [Reclassify Field Linearly]()
-  - [Weight Sum of Fields]()
+  - [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
+  - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
 
 - **_Input parameters_**
   1. Input Polygon: Input vector layer
