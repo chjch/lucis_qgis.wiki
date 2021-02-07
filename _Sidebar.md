@@ -15,7 +15,7 @@
   - [Rescale Field Linerarly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
   - [Select by Location](https://github.com/chjch/lucis_qgis/wiki/Tools#select-by-location)
   - [Spatial Join](https://github.com/chjch/lucis_qgis/wiki/Tools#spatial-join)
-  - [Weighted Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#select-by-location)
+  - [Weighted Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
   
 - [Modeling Agriculture](https://github.com/chjch/lucis_qgis/wiki/models_ag)
