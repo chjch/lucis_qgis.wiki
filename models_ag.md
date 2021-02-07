@@ -6,10 +6,10 @@ The assessment of land condition includes the evaluation of slope percent and la
 
 - **Name**: `rcrp_Physical_LandCondition.model3`
 - **Tools**:
-  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-  - [Reclassify Field]()
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+  - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
   - [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
 
 - **_Input parameters_**
   1. Input layer: Input vector layer
@@ -39,7 +39,7 @@ Note: when enter multiple field names in the "field", please separate multiple f
 - **Tools**:
   - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
   - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-  - [Weight Sum of Fields]((https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
 
 - **_Input Parameters_**
