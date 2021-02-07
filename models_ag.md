@@ -1,7 +1,6 @@
 # 1. Row Crops
 
 ## Land Condition (Physical)
-
 The tool aims to evaluate the capacity of land to respond to rain and produce useful pasture.
 The assessment of land condition includes the evaluation of slope percent and land cover condition.Weight should be separated by comma.
 
@@ -29,54 +28,55 @@ The assessment of land condition includes the evaluation of slope percent and la
   7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
 - **Output**: `rcrp_LandCondition` (output vector layer for land condition).
 
-### 1.1.2 Soil Condition
+## Soil Condition (Physical)
 
 This model uses "Zonal Statistics" to convert raster data to vector data (with mean statistics), then runs the "Reclassify" tool to reclassify data values, and finally calculates the rating for the soil condition by using the "Weighted Sum of Fields" tool.
 
-The weights assigned to different parameters are according to official documents, and agriculture literatures.
-
 Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names (e.g., Res_D_BC;Res_D_MC;Res_D_SC).
 
-#### Input Parameters
+- **Name**: `rcrp_Physical_SoilCondition.model3`
 
-1. InputPolygon: The research area polygon.
-2. Root Zone Depth: The available root zone depth (cm) for crops.
-3. Drainage: The drainage index of soil.
-4. Soil (0-5 cm) PH Value: The soil PH value at the 0-5 cm soil depth.
-5. Soil (5-15 cm) PH Value: The soil PH value at the 5-15 cm soil depth.
-6. Soil (15-30 cm) PH Value: The soil PH value at the 15-30 cm soil depth.
-7. Soil (30-60 cm) PH Value: The soil PH value at the 30-60 cm soil depth.
-8. Soil (60-100 cm) PH Value: The soil PH value at the 60-100 cm soil depth.
-9. Soil (100-200 cm) PH Value: The soil PH value at the 100-200 cm soil depth.
-10. Weights for RZD, Drainage, and PH (different depths): The weights assigned to different parameters are according to offical documents, and agriculture literatures. The default value setting is 0.33, 0.33, 0, 0, 0, 0.089, 0.236, 0.005. These values derive from the table of the Estimated Production of Major Crops 2016 (District Medium Term Delevelopment Plan 2018-2021, pp.82), and root zone depth information for 6 major crops in the THLD (Maize, Rice, Cassava, Yam, Cocoyam, Plantain) is from different agricultural articles.
+- **Tools**:
+  - [Zonal Statistics]()
+  - [Reclassify Field Linearly]()
+  - [Weight Sum of Fields]()
 
-#### Outputs
+- **_Input Parameters_**
 
-1. Soil Condition Weighted: The output shapefile for the soil condition.
+  1. InputPolygon: The research area polygon.
+  2. Root Zone Depth: The available root zone depth (cm) for crops.
+  3. Drainage: The drainage index of soil.
+  4. Soil (0-5 cm) PH Value: The soil PH value at the 0-5 cm soil depth.
+  5. Soil (5-15 cm) PH Value: The soil PH value at the 5-15 cm soil depth.
+  6. Soil (15-30 cm) PH Value: The soil PH value at the 15-30 cm soil depth.
+  7. Soil (30-60 cm) PH Value: The soil PH value at the 30-60 cm soil depth.
+  8. Soil (60-100 cm) PH Value: The soil PH value at the 60-100 cm soil depth.
+  9. Soil (100-200 cm) PH Value: The soil PH value at the 100-200 cm soil depth.
+  10. Weights for RZD, Drainage, and PH (different depths): The weights assigned to different parameters are according to offical documents, and agriculture literatures. The default value setting is 0.33, 0.33, 0, 0, 0, 0.089, 0.236, 0.005. These values derive from the table of the Estimated Production of Major Crops 2016 (District Medium Term Delevelopment Plan 2018-2021, pp.82)<a href="#ref2"><sup>[2]</sup></a>, and root zone depth information for 6 major crops in the THLD (Maize, Rice, Cassava, Yam, Cocoyam, Plantain) is from different agricultural articles<a href="#ref2"><sup>[3]</sup></a><a href="#ref2"><sup>[4]</sup></a><a href="#ref2"><sup>[5]</sup></a><a href="#ref2"><sup>[6]</sup></a>.
 
-## 1.2 Economic
+- **Output**: `rcrp_SoilCondition` (output vector layer for soil condition).
 
-### 1.2.1 Market
+## Market (Economic)
 
 This model will firstly calculate the distance between the potential locations for marketplace (InputPolygon) and the target cities (Large city, Medium city, Small city), then rescale those distance values and set appropriate weights for different cities' sizes. 
 
 Finally, the model will generates the "Market_Weighted" value for rating each potential marketplaces (InputPolygon) by using the weighted sum algorithm （Note: when enter multiple field names in the "field", please seperate multiple field names by  semicolon, and no space needed between different field names. e.g., Res_D_BC;Res_D_MC;Res_D_SC). The higher the value, the more suitable for the location to be the marketplace.
 
-#### Input Parameters
+- **Name**: `rcrp_Economic_Market.model3`
 
-1. InputPolygon: This is the polygon where the potential marketplaces might be located.
+- **Tools**:
+  - [Distance to Point Features]()
+  - [Rescale Field Linearly]()
+  - [Weight Sum of Fields]()
 
-2. LargeCity: The point data that symbolizes the large cities.
+- **_Input Parameters_**
+  1. InputPolygon: This is the polygon where the potential marketplaces might be located.
+  2. LargeCity: The point data that symbolizes the large cities.
+  3. MediumCity: The point data that symbolizes the medium cities.
+  4. SmallCity: The point data that symbolizes the small cities.
+  5. Weights by City Level: This is a weight setting for different size of cities. 
 
-3. MediumCity: The point data that symbolizes the medium cities.
-
-4. SmallCity: The point data that symbolizes the small cities.
-
-5. Weights by City Level: This is a weight setting for different size of cities. 
-
-#### Outputs
-
-1. rcrp_Market: The output shapefile for the market.
+- **Output**: `rcrp_Market` (output shapefile for the market)
 
 ## Transport Accessibility (Economic)
 
@@ -101,8 +101,8 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 # Reference
 
 1. <a id="ref1"></a>Scopesi, C., Olivari, S., Firpo, M., Scarpellini, P., Pini, S., & Rellini, I. (2020). Land capability classification of Vernazza catchment, Cinque Terre National Park, Italy. Journal of Maps, 16(2), 357-362.
-2. Albert, S. (2017, July 27). Plantain Organic Weed Control. Retrieved January 27, 2021, from https://harvesttotable.com/plantain-organic-weed-control/#:~:text=Root%20System%3A%20Plantain%20has%20a,depth%20of%20about%2018%20inches.
-3. Grace, M. R. (1977). Cassava Processing. Rome: FAO.
-4. O'SULLIVAN, J. N. (2008). Root distribution of yam (Dioscorea alata) determined by strontium tracer. Experimental Agriculture, 44(2), 223.
-5. Scaling Soil Nutrient Balances: Enabling Mesolevel Applications for African Realities. (2004). Italy: Food and Agriculture Organization of the United Nations.
-6. DISTRICT MEDIUM TERM DEVELOPMENT PLAN (2018-2021) “An Agenda for Jobs : Creating Prosperity And Equal Opportunity for All”. District Planning Coordinating Unit (DPCU), April. 2017.
+2. <a id="ref2"></a>DISTRICT MEDIUM TERM DEVELOPMENT PLAN (2018-2021) “An Agenda for Jobs : Creating Prosperity And Equal Opportunity for All”. District Planning Coordinating Unit (DPCU), April. 2017.
+3. <a id="ref3"></a>Grace, M. R. (1977). Cassava Processing. Rome: FAO.
+4. <a id="ref4"></a>O'SULLIVAN, J. N. (2008). Root distribution of yam (Dioscorea alata) determined by strontium tracer. Experimental Agriculture, 44(2), 223.
+5. <a id="ref5"></a>Scaling Soil Nutrient Balances: Enabling Mesolevel Applications for African Realities. (2004). Italy: Food and Agriculture Organization of the United Nations.
+6. <a id="ref6"></a>Albert, S. (2017, July 27). Plantain Organic Weed Control. Retrieved January 27, 2021, from https://harvesttotable.com/plantain-organic-weed-control/#:~:text=Root%20System%3A%20Plantain%20has%20a,depth%20of%20about%2018%20inches.
