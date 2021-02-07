@@ -7,8 +7,11 @@ The assessment of land condition includes the evaluation of slope percent and la
 
 - **Name**: `rcrp_Physical_LandCondition.model3`
 - **Tools**:
-  - [Distance to Raster Cell](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-raster-cell)
-  - [Density of Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-point-features)
+  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-raster-cell)
+  - [Reclassify Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-point-features)
+  - [Weight Sum of Fields]()
+  - [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
+
 - **_Input parameters_**
   1. Input layer: Input vector layer
   2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
@@ -75,19 +78,23 @@ Finally, the model will generates the "Market_Weighted" value for rating each po
 
 1. rcrp_Market: The output shapefile for the market.
 
-### 1.2.2 Transport Accessibility
+## Transport Accessibility (Economic)
 
 Transport Accessibility model are used to evaluate automobile accessibility in each parcel. The tool is able to calculate the distance to two types of roads and then weight the rescaled distances.
 
-#### Input parameters
-1. Input Polygon: Input vector layer
-2. Major Roads: Input vector layer.Roads with the largest capacity  usually are viewed as Major Roads.
-3. Secondary Roads: Input vector layer
-4. Weighted by Roads level: The weight value by which to multiply the fields. It can be any positive or negative decimal value. Weights should be separated by comma.(Note: the weighted fields should be separated by semicolon without space, i.e., field1;field2)
-5. rcrp_TransportAccessibility: Output vector layer
+- **Name**: `rcrp_Economic_TransportAccessibility.model3`
+- **Tools**:
+  - [Distance to Line Features]()
+  - [Reclassify Field Linearly]()
+  - [Weight Sum of Fields]()
 
-#### Outputs
-1. rcrp_TransportAccessibility: Output vector layer for Transport Accessibility
+- **_Input parameters_**
+  1. Input Polygon: Input vector layer
+  2. Major Roads: Input vector layer.Roads with the largest capacity  usually are viewed as Major Roads.
+  3. Secondary Roads: Input vector layer
+  4. Weighted by Roads level: Weight value by which to multiply the fields. It can be any positive or negative decimal value. Weights should be separated by comma.(Note: the weighted fields should be separated by semicolon without space, i.e., field1;field2)
+
+- **Outputs**: `rcrp_TransportAccessibility` (Output vector layer for Transport Accessibility)
 
 # 2. Timber Production
 
