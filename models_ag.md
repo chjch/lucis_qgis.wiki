@@ -35,15 +35,12 @@ This model uses "Zonal Statistics" to convert raster data to vector data (with m
 Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names (e.g., Res_D_BC;Res_D_MC;Res_D_SC).
 
 - **Name**: `rcrp_Physical_SoilCondition.model3`
-
 - **Tools**:
-  - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-
+  1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+  2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
+  3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+  4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
 - **_Input Parameters_**
-
   1. InputPolygon: The research area polygon.
   2. Root Zone Depth: The available root zone depth (cm) for crops.
   3. Drainage: The drainage index of soil.
@@ -54,7 +51,6 @@ Note: when enter multiple field names in the "field", please separate multiple f
   8. Soil (60-100 cm) PH Value: The soil PH value at the 60-100 cm soil depth.
   9. Soil (100-200 cm) PH Value: The soil PH value at the 100-200 cm soil depth.
   10. Weights for RZD, Drainage, and PH (different depths): The weights assigned to different parameters are according to offical documents, and agriculture literatures. The default value setting is 0.33, 0.33, 0, 0, 0, 0.089, 0.236, 0.005. These values derive from the table of the Estimated Production of Major Crops 2016 (District Medium Term Delevelopment Plan 2018-2021, pp.82)<a href="#ref2"><sup>[2]</sup></a>, and root zone depth information for 6 major crops in the THLD (Maize, Rice, Cassava, Yam, Cocoyam, Plantain) is from different agricultural articles<a href="#ref2"><sup>[3]</sup></a><a href="#ref2"><sup>[4]</sup></a><a href="#ref2"><sup>[5]</sup></a><a href="#ref2"><sup>[6]</sup></a>.
-
 - **Output**: `rcrp_SoilCondition` (output vector layer for soil condition).
 
 ## Market (Economic)
