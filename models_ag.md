@@ -10,11 +10,12 @@ The assessment of land condition includes the evaluation of slope percent and la
   - [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
   - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-
 - **_Input parameters_**
-  1. Input layer: Input vector layer
-  2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
-  3. Add value for land cover: Add new value for different land cover types in table.Table is fixed as 3 row table. Row 1 represents the number of land cover types. Row 2 is the number of land cover types plus 1. Row 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
+  <ol>
+  <li>Input layer: Input vector layer</li>
+  <li>Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.</li>
+  <li>Reclassify table (for input raster): Add new value for different land cover types in table.Table is fixed as a three-column table. Column 1 represents the number of land cover types. Column 2 is the number of land cover types plus 1. Column 3 represents the value the land cover types will be given. Different columns represent different types of land cover.</li>
+  </ol>
   4. Slope: Input slope raster data.
   5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
         | Slope (percent rise) | Suitability |
@@ -40,7 +41,7 @@ Note: when enter multiple field names in the "field", please separate multiple f
   2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
   3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-- **_Input Parameters_**
+- **_Input Parameters_**:
   1. InputPolygon: The research area polygon.
   2. Root Zone Depth: The available root zone depth (cm) for crops.
   3. Drainage: The drainage index of soil.
@@ -50,14 +51,14 @@ Note: when enter multiple field names in the "field", please separate multiple f
   7. Soil (30-60 cm) PH Value: The soil PH value at the 30-60 cm soil depth.
   8. Soil (60-100 cm) PH Value: The soil PH value at the 60-100 cm soil depth.
   9. Soil (100-200 cm) PH Value: The soil PH value at the 100-200 cm soil depth.
-  10. Weights for RZD, Drainage, and PH (different depths): The weights assigned to different parameters are according to offical documents, and agriculture literatures. The default value setting is 0.33, 0.33, 0, 0, 0, 0.089, 0.236, 0.005. These values derive from the table of the Estimated Production of Major Crops 2016 (District Medium Term Delevelopment Plan 2018-2021, pp.82)<a href="#ref2"><sup>[2]</sup></a>, and root zone depth information for 6 major crops in the THLD (Maize, Rice, Cassava, Yam, Cocoyam, Plantain) is from different agricultural articles<a href="#ref2"><sup>[3]</sup></a><a href="#ref2"><sup>[4]</sup></a><a href="#ref2"><sup>[5]</sup></a><a href="#ref2"><sup>[6]</sup></a>.
+  10. Weights for RZD, Drainage, and PH (different depths): The weights assigned to different parameters are according to official documents, and agriculture literatures. The default value setting is 0.33, 0.33, 0, 0, 0, 0.089, 0.236, 0.005. These values derive from the table of the Estimated Production of Major Crops 2016 (District Medium Term Development Plan 2018-2021, pp.82)<a href="#ref2"><sup>[2]</sup></a>, and root zone depth information for 6 major crops in the THLD (Maize, Rice, Cassava, Yam, Cocoyam, Plantain) is from different agricultural articles<a href="#ref2"><sup>[3]</sup></a><a href="#ref2"><sup>[4]</sup></a><a href="#ref2"><sup>[5]</sup></a><a href="#ref2"><sup>[6]</sup></a>.
 - **Output**: `rcrp_SoilCondition` (output vector layer for soil condition).
 
 ## Market (Economic)
 
 This model will firstly calculate the distance between the potential locations for marketplace (InputPolygon) and the target cities (Large city, Medium city, Small city), then rescale those distance values and set appropriate weights for different cities' sizes. 
 
-Finally, the model will generates the "Market_Weighted" value for rating each potential marketplaces (InputPolygon) by using the weighted sum algorithm （Note: when enter multiple field names in the "field", please seperate multiple field names by  semicolon, and no space needed between different field names. e.g., Res_D_BC;Res_D_MC;Res_D_SC). The higher the value, the more suitable for the location to be the marketplace.
+Finally, the model will generates the "Market_Weighted" value for rating each potential marketplaces (InputPolygon) by using the weighted sum algorithm （Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names. e.g., Res_D_BC;Res_D_MC;Res_D_SC). The higher the value, the more suitable for the location to be the marketplace.
 
 - **Name**: `rcrp_Economic_Market.model3`
 
