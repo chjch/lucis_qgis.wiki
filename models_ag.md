@@ -4,30 +4,35 @@
 The tool aims to evaluate the capacity of land to respond to rain and produce useful pasture.
 The assessment of land condition includes the evaluation of slope percent and land cover condition.Weight should be separated by comma.
 
-- **Name**: `rcrp_Physical_LandCondition.model3`
-- **Tools**:
-  - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-  - [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-  - [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-- **_Input parameters_**
-  <ol>
-  <li>Input layer: Input vector layer</li>
-  <li>Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.</li>
-  <li>Reclassify table (for input raster): Add new value for different land cover types in table.Table is fixed as a three-column table. Column 1 represents the number of land cover types. Column 2 is the number of land cover types plus 1. Column 3 represents the value the land cover types will be given. Different columns represent different types of land cover.</li>
-  </ol>
-  4. Slope: Input slope raster data.
-  5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
-        | Slope (percent rise) | Suitability |
-        |----------------------|-------------|
-        | 0-2                  | 9           |
-        | 2-8                  | 7           |
-        | 8-15                 | 5           |
-        | 15-25                | 3           |
-        | 25-45                | 1           |
-  6. LCC Classes: Defined Classes respond to the range of Slope percent.
-  7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
-- **Output**: `rcrp_LandCondition` (output vector layer for land condition).
+#### **Name**: `rcrp_Physical_LandCondition.model3`
+
+#### **Tools used in the model**
+
+1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+2. [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
+3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+
+#### **_Input parameters_**
+
+1. Input layer: Input vector layer
+2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
+3. Reclassify table (for input raster): Add new value for different land cover types in table.Table is fixed as a three-column table. Column 1 represents the number of land cover types. Column 2 is the number of land cover types plus 1. Column 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
+4. Slope: Input slope raster data.
+5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
+  | Slope (percent rise) | Suitability |
+  |----------------------|-------------|
+  | 0-2                  | 9           |
+  | 2-8                  | 7           |
+  | 8-15                 | 5           |
+  | 15-25                | 3           |
+  | 25-45                | 1           |
+6. LCC Classes: Defined Classes respond to the range of Slope percent.
+7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
+
+#### **Output**
+
+`rcrp_LandCondition` (output vector layer for land condition).
 
 ## Soil Condition (Physical)
 
