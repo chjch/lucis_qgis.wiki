@@ -1,38 +1,32 @@
 # 1. Row Crops
 
 ## Land Condition (Physical)
+
 The tool aims to evaluate the capacity of land to respond to rain and produce useful pasture.
 The assessment of land condition includes the evaluation of slope percent and land cover condition.Weight should be separated by comma.
 
-#### **Name**: `rcrp_Physical_LandCondition.model3`
-
-#### **Tools used in the model**
-
-1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-2. [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
-3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-
-#### **_Input parameters_**
-
-1. Input layer: Input vector layer
-2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
-3. Reclassify table (for input raster): Add new value for different land cover types in table.Table is fixed as a three-column table. Column 1 represents the number of land cover types. Column 2 is the number of land cover types plus 1. Column 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
-4. Slope: Input slope raster data.
-5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
-  | Slope (percent rise) | Suitability |
-  |----------------------|-------------|
-  | 0-2                  | 9           |
-  | 2-8                  | 7           |
-  | 8-15                 | 5           |
-  | 15-25                | 3           |
-  | 25-45                | 1           |
-6. LCC Classes: Defined Classes respond to the range of Slope percent.
-7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
-
-#### **Output**
-
-`rcrp_LandCondition` (output vector layer for land condition).
+- **Name**: `rcrp_Physical_LandCondition.model3`
+- **Tools used in the model**:
+  1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+  2. [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
+  3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+  4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+- **_Input parameters_**
+  1. Input layer: Input vector layer
+  2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
+  3. Add value for land cover: Add new value for different land cover types in table.Table is fixed as 3 row table. Row 1 represents the number of land cover types. Row 2 is the number of land cover types plus 1. Row 3 represents the value the land cover types will be given. Different columns represent different types of land cover.
+  4. Slope: Input slope raster data.
+  5. Parameters for LCC: Land Capability Classification is defined as a system of grouping land into various classes based on inherent limitations imposed on sustained use by soil attributes, topography, drainage and climate. Slope percent could be attributed into 5 classes in following range<a href="#ref1"><sup>[1]</sup></a>:
+        | Slope (percent rise) | Suitability |
+        |----------------------|-------------|
+        | 0-2                  | 9           |
+        | 2-8                  | 7           |
+        | 8-15                 | 5           |
+        | 15-25                | 3           |
+        | 25-45                | 1           |
+  6. LCC Classes: Defined Classes respond to the range of Slope percent.
+  7. Weight by LC Slope: Weight the suitability of land cover condition for agriculture activities and slope percent. Weight should be separated by comma.
+- **Output**: `rcrp_LandCondition` (output vector layer for land condition).
 
 ## Soil Condition (Physical)
 
@@ -41,12 +35,12 @@ This model uses "Zonal Statistics" to convert raster data to vector data (with m
 Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names (e.g., Res_D_BC;Res_D_MC;Res_D_SC).
 
 - **Name**: `rcrp_Physical_SoilCondition.model3`
-- **Tools**:
+- **Tools used in the model**:
   1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
   2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
   3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
   4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-- **_Input Parameters_**:
+- **_Input Parameters_**
   1. InputPolygon: The research area polygon.
   2. Root Zone Depth: The available root zone depth (cm) for crops.
   3. Drainage: The drainage index of soil.
@@ -61,43 +55,35 @@ Note: when enter multiple field names in the "field", please separate multiple f
 
 ## Market (Economic)
 
-This model will firstly calculate the distance between the potential locations for marketplace (InputPolygon) and the target cities (Large city, Medium city, Small city), then rescale those distance values and set appropriate weights for different cities' sizes. 
+This model will firstly calculate the distance between the potential locations for marketplace (InputPolygon) and the target cities (Large city, Medium city, Small city), then rescale those distance values and set appropriate weights for different cities' sizes.
 
 Finally, the model will generates the "Market_Weighted" value for rating each potential marketplaces (InputPolygon) by using the weighted sum algorithm （Note: when enter multiple field names in the "field", please separate multiple field names by  semicolon, and no space needed between different field names. e.g., Res_D_BC;Res_D_MC;Res_D_SC). The higher the value, the more suitable for the location to be the marketplace.
-
 - **Name**: `rcrp_Economic_Market.model3`
-
-- **Tools**:
-  - [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
-  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-
+- **Tools used in the model**:
+  1. [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
+  2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
+  3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
 - **_Input Parameters_**
   1. InputPolygon: This is the polygon where the potential marketplaces might be located.
   2. LargeCity: The point data that symbolizes the large cities.
   3. MediumCity: The point data that symbolizes the medium cities.
   4. SmallCity: The point data that symbolizes the small cities.
-  5. Weights by City Level: This is a weight setting for different size of cities. 
-
+  5. Weights by City Level: This is a weight setting for different size of cities.
 - **Output**: `rcrp_Market` (output shapefile for the market)
 
 ## Transport Accessibility (Economic)
 
 Transport Accessibility model are used to evaluate automobile accessibility in each parcel. The tool is able to calculate the distance to two types of roads and then weight the rescaled distances.
-
 - **Name**: `rcrp_Economic_TransportAccessibility.model3`
-- **Tools**:
-  - [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
-  - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-  - [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-
+- **Tools used in the model**:
+  1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
+  2. [Reclassify Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+  3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
 - **_Input parameters_**
   1. Input Polygon: Input vector layer
   2. Major Roads: Input vector layer.Roads with the largest capacity  usually are viewed as Major Roads.
   3. Secondary Roads: Input vector layer
   4. Weighted by Roads level: Weight value by which to multiply the fields. It can be any positive or negative decimal value. Weights should be separated by comma.(Note: the weighted fields should be separated by semicolon without space, i.e., field1;field2)
-
 - **Outputs**: `rcrp_TransportAccessibility` (Output vector layer for Transport Accessibility)
 
 # 2. Timber Production

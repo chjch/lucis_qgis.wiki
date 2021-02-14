@@ -12,7 +12,7 @@
   - [Generate Random AHP Weights]()
   - [Inverse Distance Weighting](https://github.com/chjch/lucis_qgis/wiki/Tools#inverse-distance-weighting)
   - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-  - [Rescale Field Linerarly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
+  - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
   - [Select by Location](https://github.com/chjch/lucis_qgis/wiki/Tools#select-by-location)
   - [Spatial Join](https://github.com/chjch/lucis_qgis/wiki/Tools#spatial-join)
   - [Weighted Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
