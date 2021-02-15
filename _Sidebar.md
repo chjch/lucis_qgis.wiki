@@ -3,6 +3,7 @@
 - [Home](https://github.com/chjch/lucis_qgis/wiki)
 - [Installation](https://github.com/chjch/lucis_qgis/wiki/Installation)
 - [Processing Algorithms](https://github.com/chjch/lucis_qgis/wiki/Tools)
+  - [Compute AHP Weights](https://github.com/chjch/lucis_qgis/wiki/Tools#compute-ahp-weights)
   - [Density of Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-line-features)
   - [Density of Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#density-of-point-features)
   - [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
