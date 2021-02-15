@@ -4,6 +4,20 @@ This chapter introduces the most frequently used LUCIS-OPEN tools in models. The
 
 <img vspace="5px" src="images/QGIS_tools.png">
 
+## Compute AHP Weights
+
+The tool is used to calculate weights of important criteria for decision making. In the Analytic Hierarchy Process (AHP), we arrange these factors, once selected, in a hierarchic structure descending from an overall goal to criteria, subcriteria and alternatives in successive levels. The tool serves two purposes: it provides an overall view of the complex relationships inherent in the situation; and helps the decision maker assess whether the issues in each level are of the same order of magnitude, so he can compare such homogeneous elements accurately.
+
+- **Weights generating options**:
+
+  | Weights generating options 	| Description                                                                                   	|
+  |----------------------------	|-----------------------------------------------------------------------------------------------	|
+  | Defined AHP weights        	| Use this option if the relationships between each criteria can be measured by certain scales. 	|
+  | Random AHP wights          	| Use this option if the relationships between each criteria are unclear.                       	|
+- **List of criteria to weight**: Input all criteria involved in decision making.
+- **Comparison table for creating the reciprocal matrix**: Comparison table should be filled if you choose Defined AHP weights option. The table is used to compare each criteria in scales, i.e.,if criteria 1 (row) is 5 times important than criteria 2 (column), you should fill 5 in Pair-wise importance.
+- **HTML report**: Output HTML report. The consistency index (CI) in here is compared with the same index obtained as an average over a large number of reciprocal matrices of the same order whose entries are random. If the consistency ratio of CI to that from random matrices is significantly small (carefully specified to be about 10% or less), we accept the estimate. Otherwise, we attempt to improve consistency. 
+
 ## Density of Line Features
 
 Calculate density of line features within the specified search radius of each input polygon features.
@@ -122,11 +136,12 @@ Select part of the input Layer based on its spatial relationship with the select
 - **Input layer**: The features that will be evaluated against the Selection features parameter. The selection will be applied to these Input features.
 - **Selection layer**: The features in the Input layer will be selected based on their relationship to the features from this layer.
 - **Join option (geometric predicate)**: Defines the criteria used to match rows. The match options are:
-  1. Intersect: The features in the Selection features will be matched if they intersect a Input feature. This is the default option.
-  2. Contains: The features in the Selection features will be matched if a Input feature contains them. For this option, the Input features cannot be points, and the Input features can only be polygons when the Selection features are also polygons.
-  3. Within: The features in the Selection features will be matched if a Input feature is within them. It is opposite to Contains.
-  For this option, the Selection features can only be polygons when the Input features are also polygons. Point can be a Selection feature only if point a is Input feature.
-- **Within a distance**: This operator creates buffers using the buffer distance around the source features and returns all the features intersecting/containing/within the buffer zones. For example, select cities within 100 meters of a river or railroad.
+
+  | Join option | Description                                                                                                                                                                                                                                                                                      |
+  |:-----------:|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  |  Intersect  | The features in the Selection features will be matched if they intersect a Input feature. This is the default option.                                                                                                                                                                            |
+  |   Contains  | The features in the Selection features will be matched if a Input feature contains them. For this option, the Input features cannot be points, and the Input features can only be polygons when the Selection features are also polygons.                                                        |
+  |    Within   | The features in the Selection features will be matched if a Input feature is within them. It is opposite to Contains. For this option, the Selection features can only be polygons when the Input features are also polygons. Point can be a Selection feature only if point a is Input feature. |
 - **Within a distance from selection features**: The distance used to search for input features around any selection features.
 - **Output layer**: Output vector layer.
 
@@ -137,23 +152,32 @@ Join attributes from the join features to the target features based on specified
 - **Target layer**: Attributes of the target features and the attributes from the joined features are transferred to the output feature class. However, a subset of attributes can be defined in the field map parameter.
 - **Join layer**: The attributes from the join features are joined to the attributes of the target features.
 - **Join option**: Defines the criteria used to match rows. The match options are:
-  1. Intersect: The features in the join features will be matched if they intersect a target feature. This is the default. Specify a distance in the Search Radius parameter.
-  2. Contains: The features in the join features will be matched if a target feature contains them. The target features must be polygons or polylines. For this option, the target features cannot be points, and the join features can only be polygons when the target features are also polygons.
-  3. Within: The features in the join features will be matched if a target feature is within them. It is opposite to Contains. For this option, the target features can only be polygons when the join features are also polygons. Point can be join feature only if point is target.
+
+  | Join option | Description                                                                                                                                                                                                                                                                           |
+  |:-----------:|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  |  Intersect  | The features in the Selection features will be matched if they intersect a Input feature. This is the default option.                                                                                                                                                                 |
+  |   Contains  | The features in the join features will be matched if a target feature contains them. The target features must be polygons or polylines. For this option, the target features cannot be points, and the join features can only be polygons when the target features are also polygons. |
+  |    Within   | The features in the join features will be matched if a target feature is within them. It is opposite to Contains. For this option, the target features can only be polygons when the join features are also polygons. Point can be join feature only if point is target.              |
 - **Columns to join**: A new feature class containing the attributes of join features, i.e.,"<clm_name> <func>" e.g., "bldg_value sum". The types of function defaults to ['first'], other valid functions are ['last', 'sum', 'mean', 'median', 'max', 'min','std', 'var', 'count', 'size'].
-  1. First: Use the columns' first value.
-  2. Last: Use the columns' last value..
-  3. Sum: Calculate the total of the columns' values.
-  4. Mean: Calculate the mean (average) of the columns' values.
-  5. Median: Calculate the median (middle) of the columns' values.
-  6. Min: Use the minimum value of all columns' values.
-  7. Max: Use the maximum value of all columns' values.
-  8. Std(Standard deviation): Use the standard deviation classification method on all columns' values.
-  9. Var(Variance): Calculates the variance for all records of the specified field.
-  10. Count: Find the number of records included in the calculation.
+
+  | Function                 | Description                                                              |
+  |--------------------------|--------------------------------------------------------------------------|
+  | First                    | Use the columns' first value.                                            |
+  | Last                     | Use the columns' last value.                                             |
+  | Sum                      | Calculate the total of the columns' values.                              |
+  | Mean                     | Calculate the mean (average) of the columns' values.                     |
+  | Median                   | Calculate the median (middle) of the columns' values.                    |
+  | Min                      | Use the minimum value of all columns' values.                            |
+  | Max                      | Use the maximum value of all columns' values.                            |
+  | Std (Standard deviation) | Use the standard deviation classification method on all columns' values. |
+  | Var (Variance)           | Calculates the variance for all records of the specified field.          |
+  | Count                    | Find the number of records included in the calculation.                  |
 - **Join type**: Determines how joins between the target features and join features will be handled in the output feature class if multiple join features are found that have the same spatial relationship with a single target feature.
-  1. Join one to one: If multiple join features are found that have the same spatial relationship with a single target feature, the attributes from the multiple join features will be aggregated. For example, if a point target feature is found within two separate polygon join features, the attributes from the two polygons will be aggregated before being transferred to the output point feature class. If one polygon has an attribute value of 3 and the other has a value of 7, and a Sum merge rule is specified, the aggregated value in the output feature class will be 10.
-  2. Join one to many: If multiple join features are found that have the same spatial relationship with a single target feature, the output feature class will contain multiple copies (records) of the target feature. For example, if a single point target feature is found within two separate polygon join features, the output feature class will contain two copies of the target feature: one record with the attributes of one polygon, and another record with the attributes of the other polygon.
+
+  |    Join type            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+  |-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  |     Join one to one     | If multiple join features are found that have the same spatial relationship with a single target feature, the attributes from the multiple join features will be aggregated. For example, if a point target feature is found within two separate polygon join features, the attributes from the two polygons will be aggregated before being transferred to the output point feature class. If one polygon has an attribute value of 3 and the other has a value of 7, and a Sum merge rule is specified, the aggregated value in the output feature class will be 10. |
+  |     Join one to many    | If multiple join features are found that have the same spatial relationship with a single target feature, the output feature class will contain multiple copies (records) of the target feature. For example, if a single point target feature is found within two separate polygon join features, the output feature class will contain two copies of the target feature: one record with the attributes of one polygon, and another record with the attributes of the other polygon.                                                                                 |
 - **Output shapefile**: Output vector layer.
 
 ## Weighted Sum of Fields
@@ -173,16 +197,19 @@ Calculate statistics on values of raster within the zones of another dataset.
 - **Input layer**: Dataset that defines the zones and sets boundaries according to its geometries. The zones are only  defined by a vector layer.
 - **Raster layer**: Raster that contains the values on which to calculate a statistic.
 - **Types of statistics**: Statistic type to be calculate. The types of statistics defaults to ['count', 'min', 'max', 'mean'].Other valid statistics are ['sum', 'std', 'median', 'majority','minority', 'unique', 'range'].
-  1. Count: Count the number of cells have value, no data would not be counted.
-  2. Min(Minimum): Determines the smallest value of all cells in the value raster that belong to the same zone as the output cell.
-  3. Max(Maximum): Determines the largest value of all cells in the value raster that belong to the same zone as the output cell.
-  4. Mean: Calculates the average of all cells in the value raster that belong to the same zone as the output cell.
-  5. Sum: Calculates the total value of all cells in the value raster that belong to the same zone as the output cell.
-  6. Std(Standard deviation): Calculates the standard deviation of all cells in the value raster that belong to the same zone as the output cell.
-  7. Median: Determines the median value of all cells in the value raster that belong to the same zone as the output cell.
-  8. Majority: Determines the value that occurs most often of all cells in the value raster that belong to the same zone as the output cell.
-  9. Minority: Determines the value that occurs least often of all cells in the value raster that belong to the same zone as the output cell.
-  10. Unique: Count the number of unique value in cells.
-  11. Range: Calculates the difference between the largest and smallest value of all cells in the value raster that belong to the same zone as the output cell.
+
+  | Function                 	| Description                                                                                                                                        	|
+  |--------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------	|
+  | Count                    	| Count the number of cells have value, no data would not be counted.                                                                                	|
+  | Min (Minimum)            	| Determines the smallest value of all cells in the value raster that belong to the same zone as the output cell.                                    	|
+  | Max (Maximum)            	| Determines the largest value of all cells in the value raster that belong to the same zone as the output cell.                                     	|
+  | Mean                     	| Calculates the average of all cells in the value raster that belong to the same zone as the output cell.                                           	|
+  | Sum                      	| Calculates the total value of all cells in the value raster that belong to the same zone as the output cell.                                       	|
+  | Std (Standard deviation) 	| Calculates the standard deviation of all cells in the value raster that belong to the same zone as the output cell.                                	|
+  | Median                   	| Determines the median value of all cells in the value raster that belong to the same zone as the output cell.                                      	|
+  | Majority                 	| Determines the value that occurs most often of all cells in the value raster that belong to the same zone as the output cell.                      	|
+  | Minority                 	| Determines the value that occurs least often of all cells in the value raster that belong to the same zone as the output cell.                     	|
+  | Unique                   	| Count the number of unique value in cells.                                                                                                         	|
+  | Range                    	| Calculates the difference between the largest and smallest value of all cells in the value raster that belong to the same zone as the output cell. 	|
 - **No data value**: Value should be considered as "no data" in the raster layer.
 - **Output layer**: Output vector layer.
