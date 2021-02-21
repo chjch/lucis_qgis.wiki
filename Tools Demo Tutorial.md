@@ -28,4 +28,4 @@ After we processing the tools, we have a new column in output vector layer (Slp_
 
 |               Output table              |             Change of slope                   |
 |:------------------------------------------:|:------------------------------------------:|
-| ![demo1_result](images/demo1_result) | ![demo1_result_present](images/demo1_result_present.png) |
+|![demo1_result](images/demo1_table.png) | ![demo1_result_present](images/demo1_result_present.png) |
