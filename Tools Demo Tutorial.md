@@ -1,5 +1,3 @@
-# Tools Demo Tutorial
-
 ## Zonal Statistics:
 
 Zonal statistics is a tool used to calculate statistics on values of raster within the zones of vector layer.
