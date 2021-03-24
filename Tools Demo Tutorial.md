@@ -1,30 +1,27 @@
 ## Zonal Statistics:
 
-Zonal statistics is a tool used to calculate statistics on values of raster within the zones of vector layer.
+Zonal statistic is used to calculate descriptive statistics, such as mean, sum, minimum, maximum, etc., on values of a raster layer based on zones defined in another vector layer.
 
-***Step 1 -Choose Input layer and Raster layer***
+***Step 1 -Data preparation***
 
-This tool can help us to calculate statistics on raster data within a vector zone. Here, we assume we want to know the average of slope percent in each polygon zone. Here are vector (THLD_poly) and raster layers (Slop_PreWM) we need:
+In this demo, we demonstrate how to calculate the average of slope percent in each polygon zone. Here, we prepare two layers: (a) vector layer with pre-defined polygon zones from THLD district, and (b) raster layer with values of slopes of land surface. The input vector layer defines the shape and location of the zones, and the raster layer contains the input values used in calculating the output statistic for each zone. The following images show the raster and vector layers respectively.
 
-|          Vector layers (THLD_poly)         |    Raster layers (Slop_PreWM)    |
+|          Vector layers         |    Raster layers    |
 |:------------------------------------------:|:------------------------------------------:|
-| ![grayscale](images/demo1_raster_data.png) | ![rgb_composite](images/demo1_vector_data.png) |
+| ![grayscale](images/demo1_vector_data.png) | ![rgb_composite](images/demo1_raster_data.png) |
 
 
-***Step 2 -Open the Zonal Statistics Tool Interface***
+***Step 2 -Parameter setup***
 
-After we input the vector layer and raster layer, we need to choose an appropriate function. In this case, we need to calculate the average of slope percent, therefore, we choose 'mean' function to calculates the average of all cells in the value raster that belong to each vector zone. Then we name the output column prefix (Slp).
+After we choose the vector layer and raster layer, we can set parameters in the tool to calculate the mean slope percent in each polygon zone. Firstly, we input Vector layers and Raster layers. Then, we choose ['mean'](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics) as a statistic to calculates the average of all cells in the value raster that belong to each vector zone. Then we give a name for the output column prefix (Slp).
 
-|               Choose function              |             Output name                   |
-|:------------------------------------------:|:------------------------------------------:|
-| ![demo1_function_choose](images/demo1_function_choose.png) | ![demo1_name_output](images/demo1_name_output.png) |
+![demo1_function_choose](images/demo1_parameters_setting.png)
 
+***Step 3 -Analysis of Result***
 
-***Step 3 -Check the result***
+After we processing the tools, we have a new column in output vector layer called `Slp_mean`. This column records the information about the average of slope percent according to each polygon zone. The Slope percentage graph presents symbolized result of the mean slope percent in each polygon zone. As it shows in figure, the mean slope percent in polygon zones ranges from 0 to 20.61 percentage.
 
-After we processing the tools, we have a new column in output vector layer (Slp_mean). We demonstrate graduated change of slope percent in each polygon.
-
-|               Output table              |             Change of slope                   |
+|               Output table              |             Slope percentage graph                   |
 |:------------------------------------------:|:------------------------------------------:|
 |![demo1_result](images/demo1_table.png) | ![demo1_result_present](images/demo1_result_present.png) |
 
