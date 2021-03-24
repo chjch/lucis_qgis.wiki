@@ -13,7 +13,7 @@ In this demo, we demonstrate how to calculate the average of slope percent in ea
 
 ***Step 2 -Parameter setup***
 
-After we choose the vector layer and raster layer, we can set parameters in the tool to calculate the mean slope percent in each polygon zone. Firstly, we input Vector layers and Raster layers. Then, we choose ['mean'](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics) as a statistic to calculates the average of all cells in the value raster that belong to each vector zone. Then we give a name for the output column prefix (Slp).
+After we choose the vector layer and raster layer, we can set parameters in the tool to calculate the mean slope percent in each polygon zone. Firstly, we input Vector layers and Raster layers. Then, we choose ['mean'](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics) as a statistic to calculates the average of all cells in the value raster that belong to each vector zone. Then we give a name for the output column prefix called `Slp`.
 
 ![demo1_function_choose](images/demo1_parameters_setting.png)
 
