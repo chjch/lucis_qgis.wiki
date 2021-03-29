@@ -25,44 +25,57 @@ After we processing the tools, we have a new column in output vector layer calle
 |:------------------------------------------:|:------------------------------------------:|
 |![demo1_result](images/demo1_table.png) | ![demo1_result_present](images/demo1_result_present.png) |
 
-## Inverse Distance Weighting(IDW):
+## Inverse Distance Weighting (IDW):
 
-Inverse Distance Weighting(IDW) is a tool used to implement an `IDW interpolation`. The power parameter dictates how fast the influence to a given location by its nearby objects decays. `idw_cv`, a k-fold cross validation method is offered to determine the most appropriate value of the `power` parameter.
+Inverse Distance Weighting(IDW) is a tool used to implement an `IDW interpolation`. The tool will conduct and IDW for the `Interpolating Field` of the `Interpolation Layer` and create a raster layer first, then the tool will aggregate these values of cells (by using the mean value) and assign them to the `Input Layer` according to the spatial relationship between the cells and the `Input Layer`. This method assumes that the variable being mapped decreases in influence with distance from its sampled location.
 
-***Step 1 -Choose the Input layer, Interpolation layer, and Population Field***
+_Learn more about the tool parameter setting of [Inverse Distance Weighting (IDW)](https://github.com/chjch/lucis_qgis/wiki/Tools#inverse-distance-weighting)._
 
-This tool helps you to interpolate values based on the value in the field of a point layer. The output is a vector layer with interpolated values calculated based on the IDW. 
+In the following demo, we are going to interpolate the soil PH value at 0-5 cm in a research area called THLD by using the Inverse Distance Weighting (IDW) tool.
 
-Now let's assume that we have a polygon layer (`THLD_30N`) as our research area, and a point layer (`den_diffGL`) which contains for each point the value of the difference of grazing land density between 2019 and 2010 (the field `GL1910_dif` in the point layer `den_diffGL`). 
+***Step 1 -Data preparation***
 
-Now we want to know the the value of the difference of grazing land density between 2019 and 2010 for each polygon in `THLD_30N` based on the knowledge of the value in the field `GL1910_dif`. So we set the Input Layer as `den_diffGL` and the Interpolation Layer as `den_diffGL`. The population field (on which the interpolation is based) is `GL1910_dif`.
+In this demo, we have our THLD research area (`THLD_30N`), and the point layer (`rdmpts_THLD`) containing several known soil PH value at 0-5 cm of the THLD research area.
 
-|          Vector Layer and Point Layer         |    Field Contains the Value in the Point Layer   |
-|:------------------------------------------:|:------------------------------------------:|
-|`THLD_30N` and `den_diffGL`|`GL1910_dif`|
-| ![2_layers](images/demo2_2_layers.png) | ![population_field](images/demo2_populatin_field.png) |
+The values stored in the `PH` column in the attribute table of the point layer (`rdmpts_THLD`) will be used as `Population Field` to do the interpolation. And the `THLD_30N` is the `Input Layer` to which the interpolated values will be assigned to.
 
-***Step 2 -Parameters Setting (Power Parameter for Interpolation, Number of Neighbors, and Search Radius***
+|          Polygon Layer and Point Layer         |
+|:------------------------------------------:|
+|`THLD_30N` and `rdmpts_THLD`|
+| ![two_layers1](images/demo2_svg1.svg) |
 
-Power Parameter for Interpolation controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2. Here, in our example, we use the default value.
+|          PH values contained in the  Point Layer         |
+|:------------------------------------------:|
+|`rdmpts_THLD`|
+| ![PH_values](images/demo2_svg2.svg) |
 
-Number of Neighbors is an integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12 points. Here, in our example, we use the default value.
+***Step 2 -Parameter setup***
 
-Search Radius is will be used as maximum distance to find neighbors. If not provided, the function will search for all neighbors specified by Number of Neighbors. Here, we leave it as default in our example.
+As described above, our `Input Layer` is `THLD_30N`, `Interpolation Layer` is `rdmpts_THLD`, and the `Population Field` is `PH`.
 
-Then we give a name to the derived field, in our example, we set it as `GL1910_idw`, and we save it to a proper location in our computer for outputting.
+`Power Parameter` for Interpolation controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2. Here, in our example, we use the default value.
+
+`Number of Neighbors` is an integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12 points. Here, in our example, we use the default value.
+
+`Search Radius` is will be used as maximum distance to find neighbors. If not provided, the function will search for all neighbors specified by Number of Neighbors. Here, we leave it as default in our example.
+
+Then we give a name to the derived field, in our demo, we set it as `idw_PH`, and we save it to a proper location in our computer for outputting.
 
 Finally, we click run.
 
 |               Parameters Setting              |
 |:------------------------------------------:|
-| ![demo1_parameter_setting](images/demo2_parameters_setting.png) |
+| ![demo2_parameters](images/demo2_svg3.svg)|
 
 
-***Step 3 -Check the result***
+***Step 3 -Analysis of Result***
 
-After processing the tool, we get the result layer `MyIDW`. If we open the attribute table of the layer, we can see the field `GL1910_idw`, this field contains the interpolated value for each polygon in our research area.
+After processing the tool, we get the result layer `my_idw`. If we open the attribute table of the layer, we can see the field `idw_PH`, this field contains the interpolated values for each polygon in our research area.
 
-|               Output Layer              |             Output Field                   |
-|:------------------------------------------:|:------------------------------------------:|
-|![demo2_idw_output](images/demo2_idw_output.png) | ![demo1_output_field](images/demo2_output_Field.png) |
+|               Result Layer              |
+|:------------------------------------------:|
+| ![demo2_op_1](images/demo2_svg4.svg) |
+
+|               Interpolated Values              |
+|:------------------------------------------:|
+| ![demo2_op_2](images/demo2_svg5.svg) |
