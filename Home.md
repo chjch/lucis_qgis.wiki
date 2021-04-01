@@ -2,7 +2,7 @@
 
 ## Agenda
 
-1. [Install QGIS and the Processing Algorithms](Installation.md)
+1. [Install QGIS and the Processing Algorithms](https://github.com/chjch/lucis_qgis/wiki/Installation)
    1. QGIS v3.10.8
    2. PyLUSAT v0.3.3
    3. Processing Algorithms
