@@ -1,8 +1,6 @@
-# LUCIS<sup>OPEN</sup> Wiki
+# LUSPA Training Session 1
 
-## LUSPA Training Session 1
-
-### Agenda
+## Agenda
 
 1. [Install QGIS and the Processing Algorithms](Installation.md)
    1. QGIS v3.10.8
@@ -22,6 +20,4 @@
    2. Submit an issue to the developers.
    3. Request new features.
 
-## LUSPA Training Session 2
-
-Will be released soon!
+**_LUSPA Training Session 2 will be released soon!_**
