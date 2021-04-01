@@ -10,7 +10,6 @@
   - [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
   - [Distance to Raster Cell](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-raster-cell)
   - [Erase](https://github.com/chjch/lucis_qgis/wiki/Tools#erase)
-  - [Generate Random AHP Weights]()
   - [Inverse Distance Weighting](https://github.com/chjch/lucis_qgis/wiki/Tools#inverse-distance-weighting)
   - [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
   - [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
