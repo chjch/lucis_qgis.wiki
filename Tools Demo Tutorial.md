@@ -72,10 +72,6 @@ Finally, we click run.
 
 After processing the tool, we get the result layer `my_idw`. If we open the attribute table of the layer, we can see the field `idw_PH`, this field contains the interpolated values for each polygon in our research area.
 
-|               Result Layer              |
-|:------------------------------------------:|
-| ![demo2_op_1](images/demo2_svg4.svg) |
-
-|               Interpolated Values              |
-|:------------------------------------------:|
-| ![demo2_op_2](images/demo2_svg5.svg) |
+|               Output table              |             Slope percentage graph                   |
+|:------------------------------------------:|:------------------------------------------:|
+|![demo2_op_2](images/demo2_svg5.svg) | ![demo2_op_1](images/demo2_svg4.svg) |
