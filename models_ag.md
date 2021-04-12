@@ -75,7 +75,8 @@ Finally, the model will generates the "Market_Weighted" value for rating each po
 3. MediumCity: The point data that symbolizes the medium cities.
 4. SmallCity: The point data that symbolizes the small cities.
 5. Weights by City Level: This is a weight setting for different size of cities.
-- **Output**: `rcrp_Market` (output shapefile for the market).
+#### **Output**
+`rcrp_Market` (output shapefile for the market).
 
 ## Transport Accessibility (Economic)
 
@@ -97,6 +98,147 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 
 # 2. Timber Production
 
+# 3. Livestock
+
+## Built Area
+
+This tool will calculate the Euclidean distance between the Built Area (point feature) and the Research Area (polygon feature) by using Distance to Point Features tool, and then it will reclassify the distance value from 1 to 9. The larger the distance value the lager the assigned value.
+
+#### **Name**
+`Livestock_BuiltArea.model3`
+#### **Tools used in the model**
+1. [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
+2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Built Area: The built area of the research area, point data required.
+        | Distance (meter) | Suitability Value |
+        |------------------|-------------|
+        | 0-500            | 1           |
+        | 500-1000         | 3           |
+        | 1000-1500        | 5           |
+        | 1500-2500        | 7           |
+        | 2500-10000       | 9           |
+#### **Output**
+`Livestock_Blt_Area` (output shapefile for the Built Area).
+
+## Grazing Land (IDW Distance-based)  
+
+## Major Roads
+
+This tool will calculate the Euclidean distance between the Major Roads (line feature) and the Research Area (polygon feature) by using Distance to Line Features tool, and then it will reclassify the distance value from 1 to 9.
+
+#### **Name**
+`Livestock_MajorRoads.model3`
+#### **Tools used in the model**
+1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
+2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Major Roads: The major roads of the research area, line data required.
+        | Distance (meter) | Suitability Value |
+        |------------------|-------------|
+        | 0-100            | 1           |
+        | 100-500         | 9           |
+        | 500-1000        | 7           |
+        | 1000-2000        | 5           |
+        | 2000-10000       | 3           |
+#### **Output**
+`Livestock_Mjr_Rds` (output shapefile for the Built Area).
+
+## Slope
+
+This model will first assign the Slope value (degree) (raster layer) to the Research Area (polygon feature) by using Zonal Statistics (with mean statistics), and then it will reclassify the value from the slope value from 1 to 9.
+
+#### **Name**
+`Livestock_Slope.model3`
+#### **Tools used in the model**
+1. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Slope: The slope value of the research area, raster data required.
+        | Slope (degree) | Suitability Value |
+        |------------------|-------------|
+        | 0-5            | 9           |
+        | 5-10         | 7           |
+        | 10-15        | 5           |
+        | 15-20        | 3           |
+        | 20-40       | 1           |
+#### **Output**
+`Livestock_Slp` (output shapefile for the Slope).
+
+## Soil Fertility
+
+This model will first assign the Landcover code value (raster layer) to the Research Area (polygon feature) by using Zonal Statistics (with majority statistics), and then it will reclassify the value from the slope value from 1 to 9.
+
+#### **Name**
+`Livestock_SoilFertility.model3`
+#### **Tools used in the model**
+1. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Land Cover: The Landcover code value of the research area, raster data required.
+        | Landcover Code<a href="#ref2"><sup>[7]</sup></a> | Suitability Value |
+        |------------------|-------------|
+        | 2-10            | 7           |
+        | 11         | 3           |
+        | 12        | 9           |
+        | 13        | 1           |
+        | 14       | 9           |
+#### **Output**
+`Livestock_SilFtlt` (output shapefile for the Soil Fertility).
+
+## Surface Water
+
+This tool will generate the centroid of the surface water (polygon feature) and calculate the Euclidean distance between the centroid and the Research Area (polygon feature) by using Distance to Point Features tool, and then it will reclassify the distance value from 1 to 9. The larger the distance value the lager the assigned value.
+
+#### **Name**
+`Livestock_SurfaceWater.model3`
+#### **Tools used in the model**
+1. [Centroid](https://docs.qgis.org/2.6/en/docs/user_manual/processing_algs/qgis/vector_geometry_tools/polygoncentroids.html)
+2. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+3. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Surface Water: The surface water area of the research area, polygon data required.
+        | Distance (meter) | Suitability Value |
+        |------------------|-------------|
+        | 0-1000            | 1           |
+        | 1000-2000         | 3           |
+        | 2000-3000        | 5           |
+        | 3000-4000        | 7           |
+        | 4000-10000       | 9           |
+#### **Output**
+`Livestock_SfWtr` (output shapefile for the Surface Water).
+
+## Underground Water
+
+This tool will calculate the Euclidean distance between the Underground Water (line feature) and the Research Area (polygon feature) by using Distance to Line Features tool, and then it will reclassify the distance value from 1 to 9. The larger the distance value the lager the assigned value.
+
+#### **Name**
+`Livestock_UndergourndWater.model3`
+#### **Tools used in the model**
+1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
+2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+#### **_Input parameters_**
+   1. InputPolygon: The research area polygon.
+   2. Underground Water: The underground water area of the research area, line data required.
+        | Distance (meter) | Suitability Value |
+        |------------------|-------------|
+        | 0-1000            | 1           |
+        | 1000-2000         | 3           |
+        | 2000-3000        | 5           |
+        | 3000-4000        | 7           |
+        | 4000-10000       | 9           |
+#### **Output**
+`Livestock_UW` (output shapefile for the Underground Water).
+
+
+
+
+
 # Reference
 
 1. <a id="ref1"></a>Scopesi, C., Olivari, S., Firpo, M., Scarpellini, P., Pini, S., & Rellini, I. (2020). Land capability classification of Vernazza catchment, Cinque Terre National Park, Italy. Journal of Maps, 16(2), 357-362.
@@ -105,3 +247,5 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 4. <a id="ref4"></a>O'SULLIVAN, J. N. (2008). Root distribution of yam (Dioscorea alata) determined by strontium tracer. Experimental Agriculture, 44(2), 223.
 5. <a id="ref5"></a>Scaling Soil Nutrient Balances: Enabling Mesolevel Applications for African Realities. (2004). Italy: Food and Agriculture Organization of the United Nations.
 6. <a id="ref6"></a>Albert, S. (2017, July 27). Plantain Organic Weed Control. Retrieved January 27, 2021, from https://harvesttotable.com/plantain-organic-weed-control/#:~:text=Root%20System%3A%20Plantain%20has%20a,depth%20of%20about%2018%20inches.
+7. <a id="ref6"></a>Sulla-Menashe, D.,Friedl, M. A. (2018) User Guide to Collection 6 MODIS Land Cover (MCD12Q1 and
+MCD12C1) Product (pp.7). Retrieved January 27, 2021, from https://icdc.cen.uni-hamburg.de/fileadmin/user_upload/icdc_Dokumente/MODIS/mcd12_user_guide_v6.pdf.
