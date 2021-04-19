@@ -9,7 +9,7 @@
 
 >[***Step 1 - Tools Download***](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)
 >
->[***Step 2 - Tools Installation***](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-install)
+>[***Step 2 - Tools Installation***](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)
 ---
 ## **Specific instructions for each step are described as below**
 
