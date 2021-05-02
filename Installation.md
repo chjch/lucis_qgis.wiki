@@ -16,7 +16,32 @@
 ### Step 1 - Tools Download
 
 **1.** Go to the [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis) and follow the instruction below to download **_lucis_qgis_** folder.
-  ![downloadgithub2](images/download_github2.png)
+
+<html>
+
+<style>
+
+#image-one{margin-left:20px;}
+
+#image-two{margin-left:20px;}
+
+#image-three{margin-left:40px;}
+
+#image-four{margin-left:40px;}
+
+</style>
+
+<body>
+
+<center>
+
+<image id="image-one" src="images/download_github2.png">
+
+</center>
+
+</body>
+
+</html>
 
 ### Step 2 - Tools Installation
 
@@ -27,12 +52,11 @@
 **3.** Open the QGIS 3.10 software from you start menu.
 
 **4.** Click the python icon in the *Processing Toolbox Panel* (if *Processing Toolbox Panel* doesn't show up in your interface, go to the main menu bar, click *Processing* and click the *Toolbox*) and click *add script to tool box*.
-  ![QGIS_Script_add1](images/QGIS_Script_add1.png)
-  **4.1** Find the the *lucis_qgis* folder we download in the first step and open the *algorithm* folder.
+<image id="image-two" src="images/QGIS_Script_add1.png">  
+
+&nbsp;&nbsp;&nbsp;&nbsp;**4.1** Find the the *lucis_qgis* folder we download in the first step and open the *algorithm* folder.
   
-  **4.2** Add all files into the QGIS.
-    ![QGIS_Scripts_add](images/QGIS_Scripts_add.png)
-
-  **4.3** After adding the *Scripts*, you can find all the tools in the *Scripts* branch in the *Processing Toolbox* panel.
-
-  ![QGIS_Script_add4](images/QGIS_Script_add4.png)
+&nbsp;&nbsp;&nbsp;&nbsp;**4.2** Add all files into the QGIS.
+    <image id="image-three" src="images/QGIS_Scripts_add.png">
+&nbsp;&nbsp;&nbsp;&nbsp;**4.3** After adding the *Scripts*, you can find all the tools in the *Scripts* branch in the *Processing Toolbox* panel.
+    <image id="image-four" src="images/QGIS_Script_add4.png">
