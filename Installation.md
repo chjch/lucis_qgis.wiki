@@ -58,5 +58,9 @@
   
 &nbsp;&nbsp;&nbsp;&nbsp;**4.2** Add all files into the QGIS.
     <image id="image-three" src="images/QGIS_Scripts_add.png">
+    
 &nbsp;&nbsp;&nbsp;&nbsp;**4.3** After adding the *Scripts*, you can find all the tools in the *Scripts* branch in the *Processing Toolbox* panel.
     <image id="image-four" src="images/QGIS_Script_add4.png">
+
+
+
