@@ -44,4 +44,4 @@
 ![tools](images/QGIS_Scripts_add.png)
 5. After adding the files, you can find all the tools in the _Scripts_ branch in the *Processing Toolbox* panel.
 
- <img src="images/scripts_added.png" style="padding-left: 40px">
+ <img src="images/added_scripts.png" style="padding-left: 40px">
