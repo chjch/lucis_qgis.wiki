@@ -38,5 +38,4 @@
 4. Add all `.py` files into the QGIS.
 ![tools](images/QGIS_Scripts_add.png)
 5. After adding the files, you can find all the tools in the _Scripts_ branch in the *Processing Toolbox* panel.
-
- <img src="images/added_scripts.png" style="padding-left: 40px">
+![addes_scripts](images/added_scripts.png)
