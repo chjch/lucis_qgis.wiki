@@ -1,17 +1,11 @@
 # Software Installation
 
-## Requirements
-
-1. [QGIS 3.10.8](https://qgis.org/downloads/)
-2. [PyLUSAT 0.4.0](https://pypi.org/project/pylusat/)
-
-## Steps to Follow
-
 >[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)<br>
 >[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)<br>
 >[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools)
+---
 
-## **Detailed Instruction**
+## **Instruction**
 
 ### Step 1 - Install QGIS 3.10.8
 
@@ -24,7 +18,8 @@
 ### Step 2 - Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
 1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
-2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).![github code](images/github_code.png)
+2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).
+   ![github code](images/download_github.png)
 3. Unzip the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_ (the entire folder) to **QGIS 3.10** root folder, i.e., the installation folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
 5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the `install_pylusat.bat` file.
