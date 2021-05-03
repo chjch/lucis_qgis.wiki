@@ -7,8 +7,8 @@
 
 ## Steps to Follow
 
->[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)<br>
->[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)<br>
+>[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---install-qgis-3108)<br>
+>[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---install-pylusat-python-for-land-use-suitability-analysis-tools)<br>
 >[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools)
 
 ## **Detailed Instruction**
