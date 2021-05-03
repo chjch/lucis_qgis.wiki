@@ -9,7 +9,7 @@
 
 >[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)<br>
 >[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)<br>
->[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)
+>[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools)
 
 ## **Detailed Instruction**
 
@@ -24,56 +24,24 @@
 ### Step 2 - Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
 1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
-2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).![github code](images/download_github2.png)
+2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).![github code](images/github_code.png)
 3. Unzip the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_ (the entire folder) to **QGIS 3.10** root folder, i.e., the installation folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
 5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the `install_pylusat.bat` file.
-6. A pop-up window will ask you two questions: 
-   1. _Specify the root folder of QGIS:_ type or paste the path, e.g., `C:\Program Files (x86)\QGIS 3.10`. 
+6. A pop-up window will ask you two questions:
+   1. _Specify the root folder of QGIS:_ type or paste the path, e.g., `C:\Program Files (x86)\QGIS 3.10`.
    2. _Is the QGIS a long term release [Y/N]:_ type _Y_ (for yes).
+   ![batch_window](images/batch_window.png)
 7. Press **Enter** key and wait for the installation to complete.
 
 ### Step 3 - Load the Tools
 
-**1.** Unzip the *lucis_qgis* file (the file name is *lucis_qgis-master*) you just downloaded from last step.
+1. Open the **QGIS 3.10.8** software from you start menu.
+2. Click the python icon in the _Processing Toolbox Panel_ (if _Processing Toolbox Panel_ doesn't show up in your interface, go to the main menu bar, click _Processing_ and click the _Toolbox_) and click _add script to tool box_.
+![toolbox panel](images/QGIS_Script_add1.png)  
+3. Find the the `lucis_qgis-master` folder, and open the _algorithm_ folder.
+4. Add all `.py` files into the QGIS.
+![tools](images/QGIS_Scripts_add.png)
+5. After adding the files, you can find all the tools in the _Scripts_ branch in the *Processing Toolbox* panel.
 
-**2.** Open the *install* folder and the copy the *QGIS 3.10.8* folder to the root folder of the *QGIS (3.10.8)* (e.g.,  C:\Program Files\QGIS 3.10, in most cases).
-
-**3.** Open the QGIS 3.10 software from you start menu.
-
-**4.** Click the python icon in the *Processing Toolbox Panel* (if *Processing Toolbox Panel* doesn't show up in your interface, go to the main menu bar, click *Processing* and click the *Toolbox*) and click *add script to tool box*.
-<image id="image-two" src="images/QGIS_Script_add1.png">  
-
-&nbsp;&nbsp;&nbsp;&nbsp;**4.1** Find the the *lucis_qgis* folder we download in the first step and open the *algorithm* folder.
-  
-&nbsp;&nbsp;&nbsp;&nbsp;**4.2** Add all files into the QGIS.
-    <image id="image-three" src="images/QGIS_Scripts_add.png">
-
-&nbsp;&nbsp;&nbsp;&nbsp;**4.3** After adding the *Scripts*, you can find all the tools in the *Scripts* branch in the *Processing Toolbox* panel.
-    <image id="image-four" src="images/QGIS_Script_add4.png">
-
-
-
-
-
-
-
-
-
-
-
-![image alt >](images/demo2_svg4.svg){: .align-left}
-
-<img align="right" src="images/demo2_svg4.svg">
-
-img[alt$=">"] {
-  float: right;
-}
-
-<img src="images/demo2_svg4.svg" class="align-right" alt="">
-
-
-
-
- 
-<img src="images/QGIS_Script_add4.png" style="padding-left: 50px">  
+ <img src="images/QGIS_Script_add4.png" style="padding-left: 40px">
