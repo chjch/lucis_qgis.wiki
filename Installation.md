@@ -1,49 +1,42 @@
-# Tools Installation
+# Software Installation
 
 ## Requirements
 
-- [QGIS 3.10.8](https://qgis.org/downloads/)
-- [PyLUSAT 0.4.0](https://pypi.org/project/pylusat/)
+1. [QGIS 3.10.8](https://qgis.org/downloads/)
+2. [PyLUSAT 0.4.0](https://pypi.org/project/pylusat/)
 
-## Steps to Follow:
+## Steps to Follow
 
->[***Step 1 - Tools Download***](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)
->
->[***Step 2 - Tools Installation***](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)
+>[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)<br>
+>[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)<br>
+>[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)
 ---
-## **Specific instructions for each step are described as below**
 
-### Step 1 - Tools Download
+## **Detailed Instruction**
 
-**1.** Go to the [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis) and follow the instruction below to download **_lucis_qgis_** folder.
+### Step 1 - Install QGIS 3.10.8
 
-<html>
+1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
+2. Click the **[Download Now](https://qgis.org/en/site/forusers/download.html)** button.
+3. Go to **ALL RELEASES** where you can download _Previous releases of QGIS are still available_ [here](https://qgis.org/downloads/).
+4. Download `QGIS-OSGeo4W-3.10.8-1-Setup-x86_64.exe`, if you are using 64-bit system, or download `QGIS-OSGeo4W-3.10.8-1-Setup-x86.exe`, if you are using 32-bit system.
+5. Double-click the downloaded installation file and follow the installation instruction to install **QGIS 3.10.8** on your computer.
 
-<style>
 
-#image-one{margin-left:20px;}
+### Step 2 - Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
-#image-two{margin-left:20px;}
-
-#image-three{margin-left:40px;}
-
-#image-four{margin-left:40px;}
-
-</style>
-
-<body>
-
-<center>
-
+1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
+2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).
 <image id="image-one" src="images/download_github2.png">
+3. Unzip the downloaded `lucis_qgis-master.zip`.
+4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_ (the entire folder) to **QGIS 3.10** root folder, i.e., the installation folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
+5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the `install_pylusat.bat` file.
+6. A pop-up window will ask you two questions: 
+   1. _Specify the root folder of QGIS:_ type or paste the path, e.g., `C:\Program Files (x86)\QGIS 3.10`. 
+   2. _Is the QGIS a long term release [Y/N]:_ type _Y_ (for yes).
+7. Press **Enter** key and wait for the installation to complete.
 
-</center>
-
-</body>
-
-</html>
-
-### Step 2 - Tools Installation
+### Step 3 - Load the Tools
 
 **1.** Unzip the *lucis_qgis* file (the file name is *lucis_qgis-master*) you just downloaded from last step.
 
@@ -58,9 +51,32 @@
   
 &nbsp;&nbsp;&nbsp;&nbsp;**4.2** Add all files into the QGIS.
     <image id="image-three" src="images/QGIS_Scripts_add.png">
-    
+
 &nbsp;&nbsp;&nbsp;&nbsp;**4.3** After adding the *Scripts*, you can find all the tools in the *Scripts* branch in the *Processing Toolbox* panel.
     <image id="image-four" src="images/QGIS_Script_add4.png">
 
 
 
+
+
+
+
+
+
+
+
+![image alt >](images/demo2_svg4.svg){: .align-left}
+
+<img align="right" src="images/demo2_svg4.svg">
+
+img[alt$=">"] {
+  float: right;
+}
+
+<img src="images/demo2_svg4.svg" class="align-right" alt="">
+
+
+
+
+ 
+<img src="images/QGIS_Script_add4.png" style="padding-left: 50px">  
