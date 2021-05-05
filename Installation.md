@@ -1,11 +1,17 @@
 # Software Installation
 
->[Step 1 - Install QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)<br>
->[Step 2 - Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)<br>
->[Step 3 - Load the Tools](https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools)
----
+<div style="padding: 15px; border: 1px solid transparent; 
+border-color: transparent; margin-bottom: 20px; border-radius: 4px;
+ color: #31708f; background-color: #d9edf7; border-color: #bce8f1;">
+<h2>Installation Process</h2>
+<ol>
+<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download">Install QGIS 3.10.8</a></li>
+<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation">Install PyLUSAT</a></li>
+<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools">Load the Processing Algorithms in QGIS</a></li>
+</ol>
+</div>
 
-## **Instruction**
+## Instruction
 
 ### Step 1 - Install QGIS 3.10.8
 
