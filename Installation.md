@@ -21,7 +21,7 @@
 
 1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).
-![github home](images/github.com_chjch_lucis_qgis.png)
+![github home](images/test4.gif)
 3. Unzip the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_ (the entire folder) to **QGIS 3.10** root folder, i.e., the installation folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
 5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the `install_pylusat.bat` file.
