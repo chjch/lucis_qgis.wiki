@@ -1,19 +1,15 @@
 # Software Installation
 
-<div style="padding: 15px; border: 1px solid transparent; 
-border-color: transparent; margin-bottom: 20px; border-radius: 4px;
- color: #31708f; background-color: #d9edf7; border-color: #bce8f1;">
-<h2>Installation Process</h2>
-<ol>
-<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download">Install QGIS 3.10.8</a></li>
-<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation">Install PyLUSAT</a></li>
-<li><a href="https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools">Load the Processing Algorithms in QGIS</a></li>
-</ol>
-</div>
+| Installation Steps |
+|-|
+|1. [Install QGIS 3.10.8](https://github.com/chjch/lucis_qgis/wiki/Installation#step-1---tools-download)|
+|2. [Install PyLUSAT](https://github.com/chjch/lucis_qgis/wiki/Installation#step-2---tools-installation)|
+|3. [Load the Processing Algorithms in QGIS](https://github.com/chjch/lucis_qgis/wiki/Installation#step-3---load-the-tools)|
+
 
 ## Instruction
 
-### Step 1 - Install QGIS 3.10.8
+### 1. Install QGIS 3.10.8
 
 1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
 2. Click the **[Download Now](https://qgis.org/en/site/forusers/download.html)** button.
@@ -21,12 +17,11 @@ border-color: transparent; margin-bottom: 20px; border-radius: 4px;
 4. Download `QGIS-OSGeo4W-3.10.8-1-Setup-x86_64.exe`, if you are using 64-bit system, or download `QGIS-OSGeo4W-3.10.8-1-Setup-x86.exe`, if you are using 32-bit system.
 5. Double-click the downloaded installation file and follow the installation instruction to install **QGIS 3.10.8** on your computer.
 
-### Step 2 - Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
+### 2. Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
 1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_ repository (see image below).
-
-![github home](images/github_home.svg)
+![github home](images/github_home.png)
 3. Unzip the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_ (the entire folder) to **QGIS 3.10** root folder, i.e., the installation folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
 5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the `install_pylusat.bat` file.
@@ -36,7 +31,7 @@ border-color: transparent; margin-bottom: 20px; border-radius: 4px;
    ![batch_window](images/batch_window.png)
 7. Press **Enter** key and wait for the installation to complete.
 
-### Step 3 - Load the Tools
+### 3. Load the Tools
 
 1. Open the **QGIS 3.10.8** software from you start menu.
 2. Click the python icon in the _Processing Toolbox Panel_ (if _Processing Toolbox Panel_ doesn't show up in your interface, go to the main menu bar, click _Processing_ and click the _Toolbox_) and click _add script to tool box_.
